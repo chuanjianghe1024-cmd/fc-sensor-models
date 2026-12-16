@@ -16,6 +16,14 @@ A folding monitor-top enclosure for ESP32-C3 SuperMini and BH1750 modules. The 4
 
 **Latest orthographic views: awaiting export from Fusion.** Assembly and exploded previews are available in the [project documentation](fc-enclosure/). CAD checks have been recorded; physical fit still needs validation.
 
+## [Lux Buddy 桌面光感机器人 / Desktop light sensor · v0.2.0](lux-buddy/)
+
+桌面摆件式光感外壳。ESP32-C3 SuperMini 与 BH1750 分层安装，合盖时六根一体压柱配合绝缘软垫固定两块板，左右各留 10 mm 走线空间。当前为免螺丝试制版，已检查数字装配，待实物试打。
+
+A desktop light sensor with separate mounts for the ESP32-C3 SuperMini and BH1750. Six padded posts retain the boards without screws, leaving 10 mm for wiring on each side. Digital fit checks passed. A physical trial is pending.
+
+![Lux Buddy 正交三视图 / Orthographic views](lux-buddy/images/three-view.png)
+
 ---
 
 [共享参考资源](assets/) · [提交规范](CONTRIBUTING.md)

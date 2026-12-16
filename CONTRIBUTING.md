@@ -40,6 +40,12 @@ The root README shows the overall introduction, each project's description/curre
 
 Temporary Fusion view/component-position changes may be used for screenshots; restore assembly positions afterward. Do not create a second master for screenshots or rename perspective images as orthographic views.
 
+## 未发布草稿 / Unreleased drafts
+
+尚未转入 Fusion 的试制模型在项目 README 使用独立行 `Status: draft`、`Version: vX.Y.Z` 和 `Tag: none`。此时可用唯一的 `model.step` 暂存装配。建模与摆盘脚本可放在 `source/design.py` 和 `source/plates.py`，离线预览放在 `docs/viewer.html`。通用摆盘可放在 `print/3mf/layouts/`，由两类摆盘说明链接。正式发布前换成唯一的 Fusion 主文件，复验后移除草稿标记，按下文填写正式版本和标签。发布检查拒绝草稿。
+
+For a prototype awaiting Fusion import, use separate lines for `Status: draft`, `Version: vX.Y.Z` and `Tag: none` in its README. A draft may use a single `model.step` assembly. Optional generator scripts live in `source/design.py` and `source/plates.py`, and the offline preview in `docs/viewer.html`. Link generic layouts under `print/3mf/layouts/` from the plate guides. Before release, replace the STEP master with the single native Fusion file, verify it, remove draft status and set the release version and tag below. Release checks reject drafts.
+
 ## 版本
 
 每个模型独立编号，tag 为 `<model-id>/vX.Y.Z`。X 用于重大结构/配合变化，Y 用于兼容的功能或结构改进，Z 用于小修正；未发布改动记在“未发布”节。模型版本写在 README，文件名不带版本号。

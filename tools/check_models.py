@@ -38,7 +38,15 @@ def check(root, release=None):
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
             errors.append(name + ": use stable lowercase kebab-case directory")
         required = release == name or name not in LEGACY
+        readme = model / "README.md"
+        text = readme.read_text(encoding="utf-8") if readme.is_file() else ""
+        draft = "Status: draft" in text.splitlines()
         allowed_sources = {"model.f3d", "model.f3z"}
+        if draft:
+            if release == name:
+                errors.append(name + ": cannot release a draft")
+            else:
+                allowed_sources.add("model.step")
         if not required and name in LEGACY:
             allowed_sources.add(LEGACY[name])
         sources = [p for p in model.iterdir() if p.name in allowed_sources and p.is_file()]
@@ -48,9 +56,10 @@ def check(root, release=None):
             if not p.is_file():
                 continue
             rel = p.relative_to(model).as_posix()
-            if rel.startswith(("generated/", "__pycache__/")):
+            if rel.startswith("generated/") or "__pycache__" in p.relative_to(model).parts:
                 continue
             allowed = rel in {"README.md", "WIRING.md", "ASSEMBLY.md"} or rel in allowed_sources or rel in {"images/" + i for i in IMAGES} or (rel.startswith("docs/") and p.suffix.lower() in {".md", ".png", ".jpg", ".jpeg", ".svg", ".pdf"})
+            allowed = allowed or rel in {"docs/viewer.html", "source/design.py", "source/plates.py"}
             allowed = allowed or (rel.startswith(("print/stl/", "print/step/", "print/3mf/")) and
                                   p.suffix.lower() == {"stl": ".stl", "step": ".step", "3mf": ".3mf"}.get(rel.split("/")[1]))
             allowed = allowed or rel == "print/README.md" or (
@@ -63,11 +72,9 @@ def check(root, release=None):
         for needed in ("print/README.md", "print/plates/validation/README.md", "print/plates/production/README.md"):
             if not (model / needed).is_file():
                 errors.append(name + ": printing documentation missing: " + needed)
-        readme = model / "README.md"
         if not readme.is_file():
             errors.append(name + ": README.md missing")
             continue
-        text = readme.read_text(encoding="utf-8")
         for field in ("Version", "Tag"):
             if not re.search(r"^" + field + r": .+$", text, re.M):
                 errors.append(name + ": missing " + field)
@@ -77,7 +84,11 @@ def check(root, release=None):
         if required:
             version = re.search(r"^Version: (v\d+\.\d+\.\d+)$", text, re.M)
             tag = re.search(r"^Tag: (.+)$", text, re.M)
-            if not version or not tag or tag.group(1) != name + "/" + version.group(1):
+            if draft:
+                if (not version or len(re.findall(r"^Version: ", text, re.M)) != 1
+                        or re.findall(r"^Tag: (.*)$", text, re.M) != ["none"]):
+                    errors.append(name + ": draft requires Version: vX.Y.Z and Tag: none")
+            elif not version or not tag or tag.group(1) != name + "/" + version.group(1):
                 errors.append(name + ": release Version/Tag must match model-id/vX.Y.Z")
             for image in ("three-view.png", "exploded.png"):
                 if not (model / "images" / image).is_file():
