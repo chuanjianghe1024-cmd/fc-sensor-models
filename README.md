@@ -24,6 +24,14 @@ A desktop light sensor with separate mounts for the ESP32-C3 SuperMini and BH175
 
 ![Lux Buddy 正交三视图 / Orthographic views](lux-buddy/images/three-view.png)
 
+## [弦月耳机架 / Arc Dock · v0.1.0](arc-dock/)
+
+高 282 mm 的桌面耳机架，配弧形头梁托和可取下的理线托盘。底座可选装 ESP32-C3 SuperMini 与 BH1750，采光口位于前缘。分体试制版，已检查数字装配，实物承重和光照测试待完成。
+
+A 282 mm desktop headphone stand with a curved rest and removable cable tray. The base accepts an optional ESP32-C3 SuperMini and BH1750 with a front light aperture. Digital fit checks passed. Physical load and light tests are pending.
+
+![弦月耳机架正交三视图 / Arc Dock orthographic views](arc-dock/images/three-view.png)
+
 ---
 
 [共享参考资源](assets/) · [提交规范](CONTRIBUTING.md)
